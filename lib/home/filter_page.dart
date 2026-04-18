@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import './brand_page.dart';
 
-
 class FilterPage extends StatelessWidget {
   FilterPage({super.key});
 
-  final selectedCategoryIndexes = <int>[].obs; // ✅ REQUIRED
+  final selectedCategoryIndexes = <int>[].obs;
 
   @override
   Widget build(BuildContext context) {
@@ -17,26 +16,25 @@ class FilterPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            buildPriceRange(),
 
-            buildPriceRange(), 
+            const SizedBox(height: 20),
+
+            buildColors(),
 
             const SizedBox(height: 20),
 
-            buildColors(), 
+            buildSizes(),
 
             const SizedBox(height: 20),
-            
-            buildSizes(), 
-
-            const SizedBox(height: 20,),
 
             buildCategory(),
 
-            const SizedBox(height: 20,),
+            const SizedBox(height: 20),
 
             buildBrandSection(),
 
-            const SizedBox(height: 25,),
+            const SizedBox(height: 25),
 
             buildActionButtons(),
           ],
@@ -64,19 +62,20 @@ class FilterPage extends StatelessWidget {
     var range = const RangeValues(0, 200).obs;
 
     return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            "Price range",
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          ),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          "Price range",
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        ),
 
         const SizedBox(height: 8),
 
         // ✅ RANGE TEXT ($0 - $200)
         Obx(
-          () => Padding( // ✅ ADDED
-            padding: const EdgeInsets.symmetric(horizontal: 18), // 👈 adjust this value
+          () => Padding(
+            // ✅ ADDED
+            padding: const EdgeInsets.symmetric(horizontal: 18),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -87,12 +86,12 @@ class FilterPage extends StatelessWidget {
           ),
         ),
 
-        // ✅ SLIDER THEME
+        // SLIDER THEME
         Obx(
           () => SliderTheme(
             data: SliderTheme.of(Get.context!).copyWith(
-              activeTrackColor: Colors.red, // ✅ between circles
-              inactiveTrackColor: Colors.grey, // ✅ outside range
+              activeTrackColor: Colors.red, // between circles
+              inactiveTrackColor: Colors.grey, // outside range
               thumbColor: Colors.red, // ✅ circles
               overlayColor: Colors.red.withOpacity(0.2),
 
@@ -173,7 +172,7 @@ class FilterPage extends StatelessWidget {
   // ================= SIZES =================
   Widget buildSizes() {
     final sizes = ["XS", "S", "M", "L", "XL"];
-    var selectedIndexes = <int>[].obs; // ✅ MULTI SELECT
+    var selectedIndexes = <int>[].obs; // MULTI SELECT
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,9 +191,9 @@ class FilterPage extends StatelessWidget {
               return GestureDetector(
                 onTap: () {
                   if (selectedIndexes.contains(index)) {
-                    selectedIndexes.remove(index); // ✅ DESELECT
+                    selectedIndexes.remove(index); // DESELECT
                   } else {
-                    selectedIndexes.add(index); // ✅ SELECT
+                    selectedIndexes.add(index); // SELECT
                   }
                 },
                 child: Container(
@@ -250,9 +249,8 @@ class FilterPage extends StatelessWidget {
             childAspectRatio: 2.5,
           ),
           itemBuilder: (context, index) {
-            return Obx(() { // ✅ MOVED HERE
-              final isSelected =
-                  selectedCategoryIndexes.contains(index);
+            return Obx(() {
+              final isSelected = selectedCategoryIndexes.contains(index);
 
               return GestureDetector(
                 onTap: () {
@@ -294,7 +292,7 @@ class FilterPage extends StatelessWidget {
       children: [
         GestureDetector(
           onTap: () {
-            Get.to(() => BrandPage()); // ✅ NAVIGATE
+            Get.to(() => BrandPage());
           },
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -308,7 +306,7 @@ class FilterPage extends StatelessWidget {
           ),
         ),
 
-        const SizedBox(height: 8,),
+        const SizedBox(height: 8),
 
         buildBottomShadow(),
       ],
@@ -318,16 +316,15 @@ class FilterPage extends StatelessWidget {
   // ============== End buttons ================
   Widget buildActionButtons() {
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 0, 10, 12), // ✅ tighter + cleaner
+      padding: const EdgeInsets.fromLTRB(16, 0, 10, 12),
 
       child: Row(
         children: [
-
           // ================= DISCARD =================
           Expanded(
             child: GestureDetector(
               onTap: () {
-                Get.back(); // or reset logic later
+                Get.back();
               },
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 10),
@@ -379,7 +376,8 @@ class FilterPage extends StatelessWidget {
   }
 
   // Bottom shadow
-  Widget buildBottomShadow() { // ✅ NEW FUNCTION
+  Widget buildBottomShadow() {
+    // ✅ NEW FUNCTION
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 12),
       height: 1,

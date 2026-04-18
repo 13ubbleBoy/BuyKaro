@@ -6,7 +6,6 @@ import 'payment_service.dart';
 import 'package:upi_pay/upi_pay.dart';
 import '../home/controller/home_controller.dart';
 
-
 class PaymentPage extends StatelessWidget {
   PaymentPage({super.key});
 
@@ -64,15 +63,9 @@ class PaymentPage extends StatelessWidget {
           onPressed: () => startPayment(context),
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.red,
-            padding: const EdgeInsets.symmetric(
-              horizontal: 40,
-              vertical: 15,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
           ),
-          child: const Text(
-            "Pay ₹10",
-            style: TextStyle(fontSize: 16),
-          ),
+          child: const Text("Pay ₹10", style: TextStyle(fontSize: 16)),
         ),
       ),
     );

@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import './controller/home_controller.dart';
 import './controller/navigation_controller.dart';
 
-
 class ShopPage extends StatelessWidget {
   ShopPage({super.key});
 
@@ -19,13 +18,13 @@ class ShopPage extends StatelessWidget {
 
             buildTabs(),
 
-            const SizedBox(height: 5,),
+            const SizedBox(height: 5),
 
             buildSummerSaleBanner(),
 
             buildCategoryCards(),
 
-            const SizedBox(height: 10,),
+            const SizedBox(height: 10),
           ],
         ),
       ),
@@ -39,7 +38,6 @@ class ShopPage extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-
           // Back Button
           IconButton(
             icon: const Icon(Icons.arrow_back_ios_new),
@@ -52,10 +50,7 @@ class ShopPage extends StatelessWidget {
           // Title
           const Text(
             "Categories",
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
 
           // Search Icon
@@ -142,10 +137,7 @@ class ShopPage extends StatelessWidget {
             SizedBox(height: 5),
             Text(
               "Up to 50% off",
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-              ),
+              style: TextStyle(color: Colors.white, fontSize: 14),
             ),
           ],
         ),
@@ -200,7 +192,6 @@ class ShopPage extends StatelessWidget {
         ),
         child: Row(
           children: [
-
             // ================= LEFT (TEXT) =================
             Expanded(
               child: Center(

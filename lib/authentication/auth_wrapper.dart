@@ -11,9 +11,9 @@ class AuthWrapper extends StatelessWidget {
     final user = FirebaseAuth.instance.currentUser;
 
     if (user != null) {
-      return const Main(); // ✅ already logged in
+      return const Main();
     } else {
-      return SignUp(); // ❌ not logged in
+      return SignUp();
     }
   }
 }

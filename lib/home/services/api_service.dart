@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/product_model.dart';
 
-
 class ApiService {
   static const String baseURL = "https://api.escuelajs.co/api/v1";
 

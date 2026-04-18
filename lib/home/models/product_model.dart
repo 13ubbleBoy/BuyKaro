@@ -21,9 +21,7 @@ class ProductModel {
       image: json['images'] != null && json['images'].isNotEmpty
           ? json['images'][0]
           : '',
-      brand: json['category'] != null
-          ? json['category']['name']
-          : 'Unknown',
+      brand: json['category'] != null ? json['category']['name'] : 'Unknown',
     );
   }
 }

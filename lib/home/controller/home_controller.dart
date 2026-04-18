@@ -2,7 +2,6 @@ import 'package:get/get.dart';
 import '../models/product_model.dart';
 import '../services/api_service.dart';
 
-
 class HomeController extends GetxController {
   var products = <ProductModel>[].obs;
   var isLoading = true.obs;
@@ -14,7 +13,7 @@ class HomeController extends GetxController {
   }
 
   @override
-   void onInit() {
+  void onInit() {
     fetchProducts();
     super.onInit();
   }
@@ -25,7 +24,7 @@ class HomeController extends GetxController {
 
       var data = await ApiService.fetchProducts();
       products.assignAll(data);
-    } catch(e) {
+    } catch (e) {
       print(e);
     } finally {
       isLoading(false);
@@ -48,28 +47,25 @@ class HomeController extends GetxController {
   }
   // -------------------- Favourite Page --------------------
 
-
-
   // ================= SEARCH FEATURE =================
-  var searchText = ''.obs; // ✅ NEW
+  var searchText = ''.obs;
 
-   // ================= SORT FEATURE =================
-  var isPriceLowToHigh = false.obs; // ✅ NEW
+  // ================= SORT FEATURE =================
+  var isPriceLowToHigh = false.obs;
 
-  List get filteredFavourites { // ✅ CHANGED
+  List get filteredFavourites {
     List list;
 
     if (searchText.value.isEmpty) {
       list = favouriteProducts.toList();
     } else {
       list = favouriteProducts.where((product) {
-        return product.title
-            .toLowerCase()
-            .contains(searchText.value.toLowerCase());
+        return product.title.toLowerCase().contains(
+          searchText.value.toLowerCase(),
+        );
       }).toList();
     }
 
-    // ✅ APPLY SORT
     if (isPriceLowToHigh.value) {
       list.sort((a, b) => a.price.compareTo(b.price));
     }
@@ -77,28 +73,27 @@ class HomeController extends GetxController {
     return list;
   }
 
-  void togglePriceSort() { // ✅ NEW
+  void togglePriceSort() {
     isPriceLowToHigh.value = !isPriceLowToHigh.value;
   }
   // ================= SEARCH FEATURE =================
 
-
   // ================= Grid VIEW TOGGLE =================
-  var isGridView = false.obs; // ✅ NEW
+  var isGridView = false.obs;
 
-  void toggleView() { // ✅ NEW
+  void toggleView() {
     isGridView.value = !isGridView.value;
   }
   // ================= Grid VIEW TOGGLE =================
 
-
   // ================= BAG FEATURE =================
-  var bagProducts = <dynamic>[].obs; // ✅ NEW
+  var bagProducts = <dynamic>[].obs;
 
-  void addToBag(product) { // ✅ NEW
+  void addToBag(product) {
     if (!bagProducts.contains(product)) {
       bagProducts.add(product);
     }
   }
+
   // ================= BAG FEATURE =================
 }

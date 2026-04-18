@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-
 class BrandPage extends StatelessWidget {
   BrandPage({super.key});
 
@@ -9,13 +8,12 @@ class BrandPage extends StatelessWidget {
   final selectedBrands = <String>[].obs;
 
   // ============= End buttons ===========
-Widget buildActionButtons() {
+  Widget buildActionButtons() {
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 0, 10, 12), // ✅ tighter + cleaner
+      padding: const EdgeInsets.fromLTRB(16, 0, 10, 12),
 
       child: Row(
         children: [
-
           // ================= DISCARD =================
           Expanded(
             child: GestureDetector(
@@ -40,7 +38,6 @@ Widget buildActionButtons() {
               ),
             ),
           ),
-
 
           const SizedBox(width: 10),
 
@@ -100,7 +97,6 @@ Widget buildActionButtons() {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-
             // ================= SEARCH =================
             TextField(
               onChanged: (value) {
@@ -110,21 +106,23 @@ Widget buildActionButtons() {
                 hintText: "Search",
                 prefixIcon: const Icon(Icons.search, color: Colors.grey),
                 filled: true,
-                fillColor: Colors.white, // ✅ soft background
+                fillColor: Colors.white,
                 contentPadding: const EdgeInsets.symmetric(vertical: 0),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(25),
-                  borderSide: const BorderSide(color: Colors.black26), // ✅ default border
-                ),
-
-                enabledBorder: OutlineInputBorder( // ✅ when not focused
                   borderRadius: BorderRadius.circular(25),
                   borderSide: const BorderSide(color: Colors.black26),
                 ),
 
-                focusedBorder: OutlineInputBorder( // ✅ when focused
+                enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(25),
-                  borderSide: const BorderSide(color: Colors.red), // 🔴 highlight on focus
+                  borderSide: const BorderSide(color: Colors.black26),
+                ),
+
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(25),
+                  borderSide: const BorderSide(
+                    color: Colors.red,
+                  ), // 🔴 highlight on focus
                 ),
               ),
             ),
@@ -135,9 +133,9 @@ Widget buildActionButtons() {
             Expanded(
               child: Obx(() {
                 final filtered = brands.where((brand) {
-                  return brand
-                      .toLowerCase()
-                      .contains(searchText.value.toLowerCase());
+                  return brand.toLowerCase().contains(
+                    searchText.value.toLowerCase(),
+                  );
                 }).toList();
 
                 return ListView.builder(
@@ -145,7 +143,7 @@ Widget buildActionButtons() {
                   itemBuilder: (context, index) {
                     final brand = filtered[index];
 
-                    return Obx(() { // ✅ moved here
+                    return Obx(() {
                       final isSelected = selectedBrands.contains(brand);
 
                       return GestureDetector(
@@ -157,17 +155,19 @@ Widget buildActionButtons() {
                           }
                         },
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 8,
+                            horizontal: 4,
+                          ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-
                               // Brand name
                               Text(
                                 brand,
                                 style: TextStyle(
                                   fontSize: 16,
-                                  color: isSelected ? Colors.red : Colors.grey, // ✅ FIXED
+                                  color: isSelected ? Colors.red : Colors.grey,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -177,7 +177,7 @@ Widget buildActionButtons() {
                                 width: 18,
                                 height: 18,
                                 decoration: BoxDecoration(
-                                  color: isSelected ? Colors.red : Colors.white, // ✅ FIXED
+                                  color: isSelected ? Colors.red : Colors.white,
                                   borderRadius: BorderRadius.circular(3),
                                   border: Border.all(color: Colors.black26),
                                 ),

@@ -2,7 +2,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-
 class ForgotPassword extends StatelessWidget {
   ForgotPassword({super.key});
 
@@ -11,7 +10,7 @@ class ForgotPassword extends StatelessWidget {
 
   // Firebase instance
   final FirebaseAuth auth = FirebaseAuth.instance;
-  
+
   // Email validation
   void validateEmail(String value) {
     final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
@@ -26,10 +25,7 @@ class ForgotPassword extends StatelessWidget {
   // Error message
   void showMessage(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        behavior: SnackBarBehavior.floating,
-      )
+      SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
     );
   }
 
@@ -49,8 +45,8 @@ class ForgotPassword extends StatelessWidget {
                   color: emailController.text.isEmpty
                       ? Colors.transparent
                       : value
-                          ? Colors.transparent
-                          : Colors.red,
+                      ? Colors.transparent
+                      : Colors.red,
                   width: 1.5,
                 ),
                 boxShadow: [
@@ -75,11 +71,8 @@ class ForgotPassword extends StatelessWidget {
                   suffixIcon: emailController.text.isEmpty
                       ? null
                       : value
-                          ? null
-                          : const Icon(
-                              Icons.close,
-                              color: Colors.red,
-                            ),
+                      ? null
+                      : const Icon(Icons.close, color: Colors.red),
                 ),
               ),
             ),
@@ -93,10 +86,7 @@ class ForgotPassword extends StatelessWidget {
                 child: emailController.text.isNotEmpty && !value
                     ? const Text(
                         "Not a valid email address",
-                        style: TextStyle(
-                          color: Colors.red,
-                          fontSize: 12,
-                        ),
+                        style: TextStyle(color: Colors.red, fontSize: 12),
                       )
                     : const SizedBox(),
               ),
@@ -121,25 +111,21 @@ class ForgotPassword extends StatelessWidget {
           ),
         ),
         onPressed: () async {
-         try {
-           await auth.sendPasswordResetEmail(
-            email: emailController.text.trim(),
-          );
+          try {
+            await auth.sendPasswordResetEmail(
+              email: emailController.text.trim(),
+            );
 
-          if(!context.mounted) return;
+            if (!context.mounted) return;
 
-          showMessage(context, "Reset mail sent");
+            showMessage(context, "Reset mail sent");
+          } catch (e) {
+            if (!context.mounted) return;
 
-         } catch (e) {
-          if(!context.mounted) return;
-
-          showMessage(context, e.toString());
-         }
+            showMessage(context, e.toString());
+          }
         },
-        child: const Text(
-          "SEND",
-          style: TextStyle(letterSpacing: 1),
-        ),
+        child: const Text("SEND", style: TextStyle(letterSpacing: 1)),
       ),
     );
   }
@@ -148,15 +134,16 @@ class ForgotPassword extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView( // If content overflows then rectangluar box appears with tilted yellow and black lines.
+        child: SingleChildScrollView(
+          // If content overflows then rectangluar box appears with tilted yellow and black lines.
           child: Stack(
             children: [
               Padding(
                 padding: EdgeInsets.fromLTRB(20, 80, 20, 20),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start, // places the content at the start
+                  crossAxisAlignment: CrossAxisAlignment
+                      .start, // places the content at the start
                   children: [
-
                     // Login text
                     const Text(
                       "Forgot password",
@@ -167,26 +154,23 @@ class ForgotPassword extends StatelessWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 60,),
+                    const SizedBox(height: 60),
 
                     // Text
                     const Text(
                       "Please, enter your email address. You will receive a link to create a new password via email.",
-                      style: TextStyle(
-                        fontSize: 13,
-                      ),
+                      style: TextStyle(fontSize: 13),
                     ),
 
-                    const SizedBox(height: 20,),
+                    const SizedBox(height: 20),
 
                     // Email
                     buildTextField(),
 
-                    const SizedBox(height: 40,),
+                    const SizedBox(height: 40),
 
                     // send button
                     buildSendButton(context),
-
                   ],
                 ),
               ),
@@ -196,7 +180,7 @@ class ForgotPassword extends StatelessWidget {
                 top: 10,
                 left: 5,
                 child: IconButton(
-                  icon: const Icon(Icons.chevron_left, size: 30,),
+                  icon: const Icon(Icons.chevron_left, size: 30),
                   onPressed: () {
                     Get.back();
                   },

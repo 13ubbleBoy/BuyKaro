@@ -3,13 +3,12 @@ import 'package:get/get.dart';
 import 'controller/home_controller.dart';
 import '../payment/payment_page.dart';
 
-
 class BagPage extends StatelessWidget {
   BagPage({super.key});
 
-  final promoController = TextEditingController(); // ✅ NEW
+  final promoController = TextEditingController();
 
-  final searchText = ''.obs; // ✅ NEW
+  final searchText = ''.obs;
 
   @override
   Widget build(BuildContext context) {
@@ -39,10 +38,7 @@ class BagPage extends StatelessWidget {
         children: [
           const Text(
             "My Bag",
-            style: TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
           ),
 
           IconButton(
@@ -70,9 +66,7 @@ class BagPage extends StatelessWidget {
       child: SafeArea(
         top: true,
         child: Container(
-          constraints: BoxConstraints(
-            maxHeight: Get.height * 0.85, // ✅ flexible height
-          ),
+          constraints: BoxConstraints(maxHeight: Get.height * 0.85),
           padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
           decoration: const BoxDecoration(
             color: Colors.white,
@@ -80,8 +74,7 @@ class BagPage extends StatelessWidget {
           ),
           child: Column(
             children: [
-              const SizedBox(height: 20), // ✅ pushes content down
-
+              const SizedBox(height: 20),
               // ================= SEARCH FIELD =================
               TextField(
                 onChanged: (value) {
@@ -104,15 +97,13 @@ class BagPage extends StatelessWidget {
                   final text = searchText.value.trim();
 
                   if (text.isEmpty) {
-                    return const Center(
-                      child: Text("Start typing to search"),
-                    );
+                    return const Center(child: Text("Start typing to search"));
                   }
 
                   final results = controller.bagProducts.where((product) {
-                    return product.title
-                        .toLowerCase()
-                        .contains(text.toLowerCase());
+                    return product.title.toLowerCase().contains(
+                      text.toLowerCase(),
+                    );
                   }).toList();
 
                   if (results.isEmpty) {
@@ -149,7 +140,7 @@ class BagPage extends StatelessWidget {
   Widget buildProductList(HomeController controller) {
     return Expanded(
       child: Obx(() {
-        final list = controller.bagProducts; // ✅ USE BAG LIST
+        final list = controller.bagProducts;
 
         if (list.isEmpty) {
           return const Center(child: Text("Your bag is empty"));
@@ -179,7 +170,6 @@ class BagPage extends StatelessWidget {
       ),
       child: Row(
         children: [
-
           // ================= IMAGE =================
           ClipRRect(
             borderRadius: const BorderRadius.only(
@@ -200,14 +190,12 @@ class BagPage extends StatelessWidget {
           Expanded(
             child: Stack(
               children: [
-
                 Padding(
                   padding: const EdgeInsets.only(right: 30),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-
                       // Title
                       Text(
                         product.title,
@@ -222,37 +210,38 @@ class BagPage extends StatelessWidget {
                       const SizedBox(height: 10),
 
                       // Quantity controls
-                      Obx(() => Row(
-                            children: [
+                      Obx(
+                        () => Row(
+                          children: [
+                            // Minus
+                            GestureDetector(
+                              onTap: () {
+                                if (quantity.value > 1) {
+                                  quantity.value--;
+                                }
+                              },
+                              child: buildQtyButton("-"),
+                            ),
 
-                              // Minus
-                              GestureDetector(
-                                onTap: () {
-                                  if (quantity.value > 1) {
-                                    quantity.value--;
-                                  }
-                                },
-                                child: buildQtyButton("-"),
-                              ),
+                            const SizedBox(width: 10),
 
-                              const SizedBox(width: 10),
+                            Text(
+                              quantity.value.toString(),
+                              style: const TextStyle(fontSize: 14),
+                            ),
 
-                              Text(
-                                quantity.value.toString(),
-                                style: const TextStyle(fontSize: 14),
-                              ),
+                            const SizedBox(width: 10),
 
-                              const SizedBox(width: 10),
-
-                              // Plus
-                              GestureDetector(
-                                onTap: () {
-                                  quantity.value++;
-                                },
-                                child: buildQtyButton("+"),
-                              ),
-                            ],
-                          )),
+                            // Plus
+                            GestureDetector(
+                              onTap: () {
+                                quantity.value++;
+                              },
+                              child: buildQtyButton("+"),
+                            ),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -260,11 +249,11 @@ class BagPage extends StatelessWidget {
                 // ================= PRICE =================
                 Positioned(
                   bottom: 8,
-                  right: 8, // ✅ moved to right
+                  right: 8, // moved to right
                   child: Text(
                     "\$${product.price.toInt() % 100}",
                     style: const TextStyle(
-                      color: Colors.grey, // ✅ grey color
+                      color: Colors.grey, // grey color
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -295,7 +284,8 @@ class BagPage extends StatelessWidget {
                         Get.snackbar(
                           "",
                           "Removed from My Bag",
-                          titleText: const SizedBox.shrink(), // ✅ removes title space
+                          titleText:
+                              const SizedBox.shrink(), // removes title space
                           messageText: const Text(
                             "Removed from My Bag",
                             style: TextStyle(color: Colors.white),
@@ -319,17 +309,18 @@ class BagPage extends StatelessWidget {
   }
 
   // =================== CHECK OUT Button ==================
-  Widget buildActionButtons(HomeController controller) { // ✅ PASS CONTROLLER
+  Widget buildActionButtons(HomeController controller) {
+    // PASS CONTROLLER
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
 
       decoration: BoxDecoration(
-        color: Colors.white, // ✅ important for shadow visibility
+        color: Colors.white, // important for shadow visibility
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.15), // ✅ stronger shadow
+            color: Colors.black.withOpacity(0.15),
             blurRadius: 10,
-            offset: const Offset(0, -4), // ✅ TOP SHADOW
+            offset: const Offset(0, -4),
           ),
         ],
       ),
@@ -339,31 +330,29 @@ class BagPage extends StatelessWidget {
         children: [
           // ================= PROMO CODE =================
           Container(
-            padding: const EdgeInsets.only(left: 12), // ✅ remove right padding
+            padding: const EdgeInsets.only(left: 12), // remove right padding
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(30),
               border: Border.all(color: Colors.black12),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.12), // ✅ slightly stronger
+                  color: Colors.black.withOpacity(0.12),
                   blurRadius: 8,
                   spreadRadius: 0,
-                  offset: const Offset(0, -3), // ✅ better top shadow
+                  offset: const Offset(0, -3),
                 ),
               ],
             ),
             child: Stack(
               alignment: Alignment.centerRight,
               children: [
-
                 // ================= TEXT FIELD =================
                 Row(
                   children: [
-
                     const Icon(
                       Icons.local_offer_outlined,
-                      size: 14, // ✅ smaller icon
+                      size: 14,
                       color: Colors.grey,
                     ),
 
@@ -421,7 +410,7 @@ class BagPage extends StatelessWidget {
                       ),
                       child: const Icon(
                         Icons.arrow_forward,
-                        size: 16, // ✅ smaller arrow
+                        size: 16,
                         color: Colors.white,
                       ),
                     ),
@@ -442,7 +431,7 @@ class BagPage extends StatelessWidget {
             }
 
             return Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween, // ✅ left-right alignment
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text(
                   "Total amount:",
@@ -455,8 +444,8 @@ class BagPage extends StatelessWidget {
                   "\$${total.toInt()}",
                   style: const TextStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.bold, // ✅ bold
-                    color: Colors.black, // ✅ black
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
                   ),
                 ),
               ],
@@ -468,7 +457,6 @@ class BagPage extends StatelessWidget {
           // ================= BUTTONS =================
           Row(
             children: [
-
               // APPLY (CHECKOUT)
               Expanded(
                 child: GestureDetector(
@@ -493,7 +481,7 @@ class BagPage extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 10,),
+              const SizedBox(height: 10),
             ],
           ),
         ],
@@ -511,10 +499,7 @@ class BagPage extends StatelessWidget {
         border: Border.all(color: Colors.black26),
         borderRadius: BorderRadius.circular(4),
       ),
-      child: Text(
-        text,
-        style: const TextStyle(fontSize: 16),
-      ),
+      child: Text(text, style: const TextStyle(fontSize: 16)),
     );
   }
 }

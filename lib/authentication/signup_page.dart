@@ -4,7 +4,6 @@ import './login_page.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../home/main_page.dart';
 
-
 class SignUp extends StatelessWidget {
   SignUp({super.key});
 
@@ -19,7 +18,7 @@ class SignUp extends StatelessWidget {
 
   // Firebase instance
   final FirebaseAuth auth = FirebaseAuth.instance;
-  
+
   // Email validation
   void validateEmail(String value) {
     final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
@@ -28,27 +27,35 @@ class SignUp extends StatelessWidget {
   }
 
   // Password Validation
-  void validatePassword(String value) { // Not fully working
+  void validatePassword(String value) {
+    // Not fully working
     isPasswordValid.value = value.length >= 4;
   }
 
   // Error message
   void showMessage(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        behavior: SnackBarBehavior.floating,
-      ),
+      SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
     );
   }
 
   // Email textfield
-  Widget buildTextField({required String label, bool isPassword = false, bool isName = false}) {
-    final controller = isName ? nameController : (isPassword ? passwordController : emailController);
+  Widget buildTextField({
+    required String label,
+    bool isPassword = false,
+    bool isName = false,
+  }) {
+    final controller = isName
+        ? nameController
+        : (isPassword ? passwordController : emailController);
 
-    final ValueNotifier<bool> notifier = isPassword ? isPasswordValid : isEmailValid;
+    final ValueNotifier<bool> notifier = isPassword
+        ? isPasswordValid
+        : isEmailValid;
 
-    final validator = isName ? null : (isPassword ? validatePassword : validateEmail);
+    final validator = isName
+        ? null
+        : (isPassword ? validatePassword : validateEmail);
 
     if (isName) {
       return Column(
@@ -113,9 +120,11 @@ class SignUp extends StatelessWidget {
                     horizontal: 16,
                     vertical: 14,
                   ),
-                  suffixIcon: isPassword ? null
-                      : (controller.text.isNotEmpty && value ? const Icon(Icons.check, color: Colors.green,)
-                      : null),
+                  suffixIcon: isPassword
+                      ? null
+                      : (controller.text.isNotEmpty && value
+                            ? const Icon(Icons.check, color: Colors.green)
+                            : null),
                 ),
               ),
             ),
@@ -177,29 +186,29 @@ class SignUp extends StatelessWidget {
         onPressed: () async {
           try {
             // Save email and password
-            UserCredential userCredential = await auth.createUserWithEmailAndPassword(
-              email: emailController.text.trim(),
-              password: passwordController.text.trim(),
-            );
+            UserCredential userCredential = await auth
+                .createUserWithEmailAndPassword(
+                  email: emailController.text.trim(),
+                  password: passwordController.text.trim(),
+                );
 
             // Save name
-            await userCredential.user!.updateDisplayName(nameController.text.trim());
+            await userCredential.user!.updateDisplayName(
+              nameController.text.trim(),
+            );
 
-            if(!context.mounted) return;
+            if (!context.mounted) return;
 
             showMessage(context, "Signup successful");
 
             Get.offAll(() => const Main());
           } catch (e) {
-            if(!context.mounted) return;
+            if (!context.mounted) return;
 
             showMessage(context, e.toString());
           }
         },
-        child: const Text(
-          "SIGN UP",
-          style: TextStyle(letterSpacing: 1),
-        ),
+        child: const Text("SIGN UP", style: TextStyle(letterSpacing: 1)),
       ),
     );
   }
@@ -211,10 +220,7 @@ class SignUp extends StatelessWidget {
       children: [
         // Google
         Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 25,
-            vertical: 15,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
           margin: const EdgeInsets.only(right: 15),
           decoration: BoxDecoration(
             color: Colors.white,
@@ -232,10 +238,7 @@ class SignUp extends StatelessWidget {
         ),
         // Facebook
         Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 25,
-            vertical: 15,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(20),
@@ -248,10 +251,7 @@ class SignUp extends StatelessWidget {
               ),
             ],
           ),
-          child: Image.asset(
-            'assets/facebook_icon.png',
-            height: 24,
-          ),
+          child: Image.asset('assets/facebook_icon.png', height: 24),
         ),
       ],
     );
@@ -267,9 +267,9 @@ class SignUp extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.fromLTRB(20, 80, 20, 20),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start, // places the content at the start
+                  crossAxisAlignment: CrossAxisAlignment
+                      .start, // places the content at the start
                   children: [
-
                     // Login text
                     const Text(
                       "Sign up",
@@ -280,40 +280,38 @@ class SignUp extends StatelessWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 60,),
+                    const SizedBox(height: 60),
 
                     // Name
                     buildTextField(label: "Name", isName: true),
 
-                    const SizedBox(height: 20,),
+                    const SizedBox(height: 20),
 
                     // Email
                     buildTextField(label: "Email"),
 
-                    const SizedBox(height: 20,),
+                    const SizedBox(height: 20),
 
                     // Password
                     buildTextField(label: "Password", isPassword: true),
 
-                    const SizedBox(height: 20,),
+                    const SizedBox(height: 20),
 
                     // Already have an account
                     buildForgotPassword(),
 
-                    const SizedBox(height: 40,),
+                    const SizedBox(height: 40),
 
                     // Signup button
                     buildSignupButton(context),
 
                     // const Spacer(), // It takes all remaining empty space, Top content stays at top and Bottom content moves to bottom (same position in all screens)
-                    const SizedBox(height: 50,),
+                    const SizedBox(height: 50),
 
                     // Social textEEE
-                    Center(
-                      child: const Text("Or login with social account"),
-                    ),
+                    Center(child: const Text("Or login with social account")),
 
-                    const SizedBox(height: 20,),
+                    const SizedBox(height: 20),
 
                     // Google and facebook logo
                     buildLogo(),

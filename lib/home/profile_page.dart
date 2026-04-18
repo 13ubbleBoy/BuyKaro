@@ -4,11 +4,9 @@ import 'package:get/get.dart';
 import './profile_page/my_orders.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-
 class ProfilePage extends StatelessWidget {
   ProfilePage({super.key});
 
-  // 🔥 Dummy values (later replace with Firebase user)
   final isLoggedIn = false.obs;
 
   final userName = "Praveen Kumar".obs;
@@ -16,35 +14,17 @@ class ProfilePage extends StatelessWidget {
   final userImage = "".obs; // empty = no image
 
   final profileOptions = [
-    {
-      "title": "My orders",
-      "subtitle": "Already have 12 orders",
-    },
-    {
-      "title": "Shipping addresses",
-      "subtitle": "3 addresses",
-    },
-    {
-      "title": "Payment methods",
-      "subtitle": "Visa **34",
-    },
-    {
-      "title": "Promocodes",
-      "subtitle": "You have special promocodes",
-    },
-    {
-      "title": "My reviews",
-      "subtitle": "Reviews for 4 items",
-    },
-    {
-      "title": "Settings",
-      "subtitle": "Notifications, password",
-    },
+    {"title": "My orders", "subtitle": "Already have 12 orders"},
+    {"title": "Shipping addresses", "subtitle": "3 addresses"},
+    {"title": "Payment methods", "subtitle": "Visa **34"},
+    {"title": "Promocodes", "subtitle": "You have special promocodes"},
+    {"title": "My reviews", "subtitle": "Reviews for 4 items"},
+    {"title": "Settings", "subtitle": "Notifications, password"},
   ];
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+    return Scaffold(
       body: SafeArea(
         child: ListView(
           children: [
@@ -59,9 +39,9 @@ class ProfilePage extends StatelessWidget {
                 title: item["title"]!,
                 subtitle: item["subtitle"]!,
                 onTap: () {
-                     if (item["title"] == "My orders") {
-                      Get.to(() => MyOrdersPage());
-                    }
+                  if (item["title"] == "My orders") {
+                    Get.to(() => MyOrdersPage());
+                  }
                 },
               );
             }).toList(),
@@ -79,10 +59,7 @@ class ProfilePage extends StatelessWidget {
       padding: EdgeInsets.only(left: 16, top: 60),
       child: Text(
         "My profile",
-        style: TextStyle(
-          fontSize: 28,
-          fontWeight: FontWeight.bold,
-        ),
+        style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -99,13 +76,11 @@ class ProfilePage extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-
           // PROFILE IMAGE
           CircleAvatar(
             radius: 35,
             backgroundColor: Colors.grey.shade300,
-            backgroundImage:
-                image.isNotEmpty ? NetworkImage(image) : null,
+            backgroundImage: image.isNotEmpty ? NetworkImage(image) : null,
             child: image.isEmpty
                 ? const Icon(Icons.person, size: 40, color: Colors.grey)
                 : null,
@@ -131,15 +106,12 @@ class ProfilePage extends StatelessWidget {
 
                 if (email.isNotEmpty)
                   SizedBox(
-                    width: 160, // 🔥 CONTROL WIDTH HERE
+                    width: 160,
                     child: Text(
                       email,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey,
-                      ),
+                      style: const TextStyle(fontSize: 14, color: Colors.grey),
                     ),
                   ),
               ],
@@ -153,10 +125,7 @@ class ProfilePage extends StatelessWidget {
               Get.offAll(() => SignUp());
             },
             child: Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 6,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
               decoration: BoxDecoration(
                 color: Colors.red,
                 borderRadius: BorderRadius.circular(20),
@@ -170,10 +139,7 @@ class ProfilePage extends StatelessWidget {
               ),
               child: const Text(
                 "LOGOUT",
-                style: TextStyle(
-                  color: Colors.white,
-                ),
-                
+                style: TextStyle(color: Colors.white),
               ),
             ),
           ),
@@ -206,7 +172,6 @@ class ProfilePage extends StatelessWidget {
         ),
         child: Row(
           children: [
-
             // ================= TEXT =================
             Expanded(
               child: Column(
@@ -225,10 +190,7 @@ class ProfilePage extends StatelessWidget {
 
                   Text(
                     subtitle,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      color: Colors.grey,
-                    ),
+                    style: const TextStyle(fontSize: 13, color: Colors.grey),
                   ),
                 ],
               ),
@@ -245,6 +207,4 @@ class ProfilePage extends StatelessWidget {
       ),
     );
   }
-
-  
 }

@@ -1,126 +1,6 @@
-// import 'package:flutter/material.dart';
-// import 'package:get/get.dart';
-
-
-// class MyOrdersPage extends StatelessWidget {
-//   MyOrdersPage({super.key});
-
-//   final selectedTab = 0.obs; // 0 = Delivered, 1 = Processing, 2 = Cancelled
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       body: SafeArea(
-//         child: Column(
-//           children: [
-//             buildTopSection(),
-
-//             const SizedBox(height: 10),
-
-//             buildTabs(),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-
-//   // ================= HEADER =================
-//   Widget buildTopSection() {
-//     return Column(
-//       crossAxisAlignment: CrossAxisAlignment.start,
-//       children: [
-
-//         // ================= TOP ROW =================
-//         Row(
-//           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//           children: [
-
-//             // 🔥 Wrap ONLY this in left padding = 0
-//             IconButton(
-//               padding: EdgeInsets.zero,
-//               constraints: const BoxConstraints(),
-//               icon: const Icon(Icons.arrow_back_ios_new),
-//               onPressed: () {
-//                 Get.back();
-//               },
-//             ),
-
-//             // Right side search (keep spacing)
-//             Padding(
-//               padding: const EdgeInsets.only(right: 12),
-//               child: IconButton(
-//                 icon: const Icon(Icons.search),
-//                 onPressed: () {},
-//               ),
-//             ),
-//           ],
-//         ),
-
-//         const SizedBox(height: 10),
-
-//         // ================= TITLE =================
-//         const Padding(
-//           padding: EdgeInsets.only(left: 12), // ✅ only title has left padding
-//           child: Text(
-//             "My Orders",
-//             style: TextStyle(
-//               fontSize: 28,
-//               fontWeight: FontWeight.bold,
-//             ),
-//           ),
-//         ),
-//       ],
-//     );
-//   }
-
-//   // ================= TABS =================
-//   Widget buildTabs() {
-//     final tabs = ["Delivered", "Processing", "Cancelled"];
-
-//     return Padding(
-//       padding: const EdgeInsets.symmetric(horizontal: 10),
-//       child: Obx(() {
-//         return Row(
-//           children: List.generate(tabs.length, (index) {
-//             final isSelected = selectedTab.value == index;
-
-//             return Expanded(
-//               child: GestureDetector(
-//                 onTap: () {
-//                   selectedTab.value = index;
-//                 },
-//                 child: Container(
-//                   padding: const EdgeInsets.symmetric(vertical: 10),
-//                   alignment: Alignment.center,
-//                   decoration: isSelected
-//                       ? BoxDecoration(
-//                           color: Colors.black, // ✅ selected = black
-//                           borderRadius: BorderRadius.circular(30),
-//                         )
-//                       : null, // ✅ no background for others
-
-//                   child: Text(
-//                     tabs[index],
-//                     style: TextStyle(
-//                       color: isSelected ? Colors.white : Colors.black,
-//                       fontWeight: FontWeight.w500,
-//                     ),
-//                   ),
-//                 ),
-//               ),
-//             );
-//           }),
-//         );
-//       }),
-//     );
-//   }
-// }
-
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'dart:math'; // ✅ NEW
-
+import 'dart:math';
 
 class MyOrdersPage extends StatelessWidget {
   MyOrdersPage({super.key});
@@ -139,9 +19,9 @@ class MyOrdersPage extends StatelessWidget {
 
             buildTabs(),
 
-            const SizedBox(height: 10), // ✅ NEW
+            const SizedBox(height: 10),
 
-            buildOrdersList(), // ✅ NEW
+            buildOrdersList(),
           ],
         ),
       ),
@@ -153,12 +33,10 @@ class MyOrdersPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-
         // ================= TOP ROW =================
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-
             IconButton(
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(),
@@ -184,10 +62,7 @@ class MyOrdersPage extends StatelessWidget {
           padding: EdgeInsets.only(left: 12),
           child: Text(
             "My Orders",
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
           ),
         ),
       ],
@@ -237,7 +112,7 @@ class MyOrdersPage extends StatelessWidget {
   }
 
   // ================= ORDERS LIST =================
-  Widget buildOrdersList() { // ✅ NEW
+  Widget buildOrdersList() {
     return Expanded(
       child: Obx(() {
         final selected = selectedTab.value;
@@ -262,7 +137,7 @@ class MyOrdersPage extends StatelessWidget {
   }
 
   // ================= ORDER CARD =================
-  Widget buildOrderCard({required int index, required String status}) { // ✅ NEW
+  Widget buildOrderCard({required int index, required String status}) {
     final random = Random();
 
     final orderNo = (10000000 + random.nextInt(90000000)).toString();
@@ -308,7 +183,6 @@ class MyOrdersPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           // TOP
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -318,7 +192,7 @@ class MyOrdersPage extends StatelessWidget {
                   children: [
                     const TextSpan(
                       text: "Order No: ",
-                      style: TextStyle(color: Colors.grey), // ✅ only this grey
+                      style: TextStyle(color: Colors.grey),
                     ),
                     TextSpan(
                       text: orderNo,
@@ -346,20 +220,14 @@ class MyOrdersPage extends StatelessWidget {
               children: [
                 const TextSpan(
                   text: ("Tracking number: "),
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey,
-                  ),
+                  style: TextStyle(fontSize: 12, color: Colors.grey),
                 ),
 
                 TextSpan(
                   text: (tracking),
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.black,
-                  ),
+                  style: TextStyle(fontSize: 12, color: Colors.black),
                 ),
-              ]
+              ],
             ),
           ),
 
@@ -374,43 +242,30 @@ class MyOrdersPage extends StatelessWidget {
                   children: [
                     const TextSpan(
                       text: ("Quantity: "),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey,
-                      ),
+                      style: TextStyle(fontSize: 12, color: Colors.grey),
                     ),
 
                     TextSpan(
                       text: quantity.toString(),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.black,
-                      ),
+                      style: TextStyle(fontSize: 12, color: Colors.black),
                     ),
-                  ]
+                  ],
                 ),
               ),
-              
-              
+
               Text.rich(
                 TextSpan(
                   children: [
                     const TextSpan(
                       text: ("Total Amount: "),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey,
-                      ),
+                      style: TextStyle(fontSize: 12, color: Colors.grey),
                     ),
 
                     TextSpan(
                       text: ("\$${amount.toString()}"),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.black,
-                      ),
+                      style: TextStyle(fontSize: 12, color: Colors.black),
                     ),
-                  ]
+                  ],
                 ),
               ),
             ],
@@ -422,7 +277,6 @@ class MyOrdersPage extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,

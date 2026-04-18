@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'controller/home_controller.dart';
 import 'controller/navigation_controller.dart';
 
-
 class FavouritePage extends StatelessWidget {
   const FavouritePage({super.key});
 
@@ -12,12 +11,12 @@ class FavouritePage extends StatelessWidget {
   Widget buildSearchSheet(HomeController controller) {
     return Padding(
       padding: EdgeInsets.only(
-        bottom: MediaQuery.of(Get.context!).viewInsets.bottom, // ✅ NEW
+        bottom: MediaQuery.of(Get.context!).viewInsets.bottom,
       ),
       child: SafeArea(
         child: Container(
           height: Get.height * 0.85,
-          padding: const EdgeInsets.fromLTRB(16, 40, 16, 16), // ✅ CHANGED
+          padding: const EdgeInsets.fromLTRB(16, 40, 16, 16),
           decoration: const BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -27,7 +26,7 @@ class FavouritePage extends StatelessWidget {
               // Search Field
               TextField(
                 onChanged: (value) {
-                  controller.searchText.value = value; // ✅ NEW
+                  controller.searchText.value = value;
                 },
                 decoration: InputDecoration(
                   hintText: "Search favourites...",
@@ -43,9 +42,8 @@ class FavouritePage extends StatelessWidget {
               // Results
               Expanded(
                 child: Obx(() {
-                  final text = controller.searchText.value.trim(); // ✅ NEW
+                  final text = controller.searchText.value.trim();
 
-                  // ✅ NEW: show nothing before typing
                   if (text.isEmpty) {
                     return const Center(child: Text("Start typing to search"));
                   }
@@ -84,7 +82,6 @@ class FavouritePage extends StatelessWidget {
 
   // ---------------- Title ---------------
   Widget buildTitle(HomeController controller) {
-    // ✅ CHANGED
     return Padding(
       padding: const EdgeInsets.only(left: 16, top: 60, right: 16),
       child: Row(
@@ -96,10 +93,9 @@ class FavouritePage extends StatelessWidget {
           ),
 
           GestureDetector(
-            // ✅ NEW
             onTap: () {
               Get.bottomSheet(
-                buildSearchSheet(controller), // ✅ NEW
+                buildSearchSheet(controller),
                 isScrollControlled: true,
               );
             },
@@ -162,9 +158,9 @@ class FavouritePage extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          GestureDetector( // ✅ CHANGED
+          GestureDetector(
             onTap: () {
-              Get.to(() => FilterPage()); // ✅ NAVIGATION
+              Get.to(() => FilterPage());
             },
             child: Row(
               children: const [
@@ -175,10 +171,9 @@ class FavouritePage extends StatelessWidget {
             ),
           ),
           GestureDetector(
-            // ✅ CHANGED
             onTap: () {
               final controller = Get.find<HomeController>();
-              controller.togglePriceSort(); // ✅ NEW
+              controller.togglePriceSort();
             },
             child: Row(
               children: const [
@@ -190,17 +185,18 @@ class FavouritePage extends StatelessWidget {
           ),
 
           // Grid and List view
-          Obx(() { // ✅ NEW
+          Obx(() {
             final controller = Get.find<HomeController>();
 
             return GestureDetector(
               onTap: () {
-                controller.toggleView(); // ✅ NEW
+                controller.toggleView();
               },
               child: Icon(
                 controller.isGridView.value
-                    ? Icons.view_list // ✅ when grid active → show list icon
-                    : Icons.grid_view, // ✅ default
+                    ? Icons
+                          .view_list // when grid active → show list icon
+                    : Icons.grid_view, // default
               ),
             );
           }),
@@ -218,16 +214,15 @@ class FavouritePage extends StatelessWidget {
           return const Center(child: Text("No favourites yet"));
         }
 
-        // ✅ CLEAN SWITCH
         return controller.isGridView.value
-            ? buildGridView(controller, list) // ✅ NEW
-            : buildListView(controller, list); // ✅ NEW
+            ? buildGridView(controller, list)
+            : buildListView(controller, list);
       }),
     );
   }
 
   // ---------- List View ----------
-  Widget buildListView(HomeController controller, List list) { // ✅ NEW
+  Widget buildListView(HomeController controller, List list) {
     return ListView.builder(
       itemCount: list.length,
       itemBuilder: (context, index) {
@@ -295,7 +290,11 @@ class FavouritePage extends StatelessWidget {
                                 Icon(Icons.star, size: 14, color: Colors.amber),
                                 Icon(Icons.star, size: 14, color: Colors.amber),
                                 Icon(Icons.star, size: 14, color: Colors.amber),
-                                Icon(Icons.star_half, size: 14, color: Colors.amber),
+                                Icon(
+                                  Icons.star_half,
+                                  size: 14,
+                                  color: Colors.amber,
+                                ),
                                 Icon(Icons.star_border, size: 14),
                                 SizedBox(width: 4),
                                 Text("(120)", style: TextStyle(fontSize: 10)),
@@ -330,14 +329,16 @@ class FavouritePage extends StatelessWidget {
                         Positioned(
                           bottom: 6,
                           right: 4,
-                          child: GestureDetector( // ✅ ADDED
+                          child: GestureDetector(
+                            // ✅ ADDED
                             onTap: () {
                               controller.addToBag(product);
 
                               Get.snackbar(
                                 "",
                                 "Added to bag",
-                                titleText: const SizedBox.shrink(), // ✅ removes title space
+                                titleText:
+                                    const SizedBox.shrink(), // removes title space
                                 messageText: const Text(
                                   "Added to bag",
                                   style: TextStyle(color: Colors.white),
@@ -398,7 +399,6 @@ class FavouritePage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               // ================= IMAGE =================
               Expanded(
                 flex: 4,
@@ -451,16 +451,15 @@ class FavouritePage extends StatelessWidget {
 
               // ================= TEXT =================
               Expanded(
-                flex: 3, // ✅ FIXED (gives proper space)
+                flex: 3, // (gives proper space)
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min, // ✅ FIXED
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-
                       // TITLE (flexible)
-                      Flexible( // ✅ IMPORTANT FIX
+                      Flexible(
                         child: Text(
                           product.title,
                           maxLines: 2,
@@ -469,7 +468,7 @@ class FavouritePage extends StatelessWidget {
                         ),
                       ),
 
-                      const SizedBox(height: 2), // ✅ reduced spacing
+                      const SizedBox(height: 2),
 
                       Text(
                         product.brand,
